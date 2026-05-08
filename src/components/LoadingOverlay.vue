@@ -63,25 +63,26 @@ onUnmounted(() => {
 }
 
 .spinner {
-  width: 50px;
-  height: 50px;
-  border: 3px solid rgba(79, 172, 254, 0.15);
-  border-top-color: #4facfe;
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  width: 40px;
+  height: 40px;
+  background-color: #9C8CF0;
+  border: 4px solid #1A1A1A;
+  border-radius: 10px;
+  animation: cartoonBounce 1s ease-in-out infinite;
+  box-shadow: 0 6px 0 #1A1A1A;
 }
 
 .loading-text {
-  margin-top: 16px;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 1.5rem;
-  letter-spacing: 2px;
-  /* 固定宽度防止文字跳动 */
-  /* min-width: 120px; */
-  text-align: left;
+  margin-top: 30px;
+  color: #FFFFFF;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes cartoonBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.1); }
 }
 </style>

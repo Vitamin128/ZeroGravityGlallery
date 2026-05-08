@@ -40,24 +40,20 @@ const callCppBackend = async () => {
 </script>
 
 <style scoped>
-/* 搜索框专属样式（玻璃拟态） */
 .search-box {
   display: flex;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 50px;
-  padding: 8px 10px;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  background: rgba(0, 0, 0, 0.2); /* 插画风格的暗色槽位 */
+  border: 4px solid #1A1A1A; /* 核心粗描边 */
+  border-radius: 20px;
+  padding: 8px 12px;
+  box-shadow: inset 0 4px 0 rgba(0, 0, 0, 0.2); /* 内部深度感 */
+  transition: all 0.3s ease;
+  align-items: center;
 }
 
 .search-box:focus-within {
-  transform: translateY(-5px) scale(1.02);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.3);
+  border-color: #1A1A1A;
 }
 
 input {
@@ -65,10 +61,12 @@ input {
   background: transparent;
   border: none;
   outline: none;
-  padding: 12px 25px;
-  font-size: 1.5rem;
-  color: white;
+  padding: 12px 15px;
+  font-size: 1.1rem;
+  color: #FFFFFF;
   width: 100%;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 500;
 }
 
 input::placeholder {
@@ -76,23 +74,35 @@ input::placeholder {
 }
 
 .search-btn {
-  background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
-  border: none;
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  background: #9C8CF0; /* image_0.png 标志性的柔和紫色 */
+  border: 4px solid #1A1A1A;
+  border-radius: 14px;
+  width: 56px;
+  height: 56px;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  transition: transform 0.3s ease;
+  transition: all 0.1s ease;
+  /* 3D 卡通块阴影 */
+  box-shadow: 0 6px 0 #1A1A1A; 
+  position: relative;
+  top: -3px;
 }
 
 .search-btn:hover {
-  transform: rotate(15deg) scale(1.1);
+  background: #B4A9F5; /* 稍微提亮 */
+  transform: translateY(-1px);
+  box-shadow: 0 7px 0 #1A1A1A;
+}
+
+.search-btn:active {
+  transform: translateY(4px); /* 物理按压效果 */
+  box-shadow: 0 2px 0 #1A1A1A;
 }
 
 .icon {
-  font-size: 1.2rem;
+  font-size: 1.5rem;
+  filter: drop-shadow(1px 1px 0 rgba(0,0,0,0.1));
 }
 </style>

@@ -151,102 +151,75 @@ const downloadItem = (item) => {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  -webkit-backdrop-filter: blur(15px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #E0DCD5; /* image_0.png 温暖米灰色面板 */
+  border: 4px solid #1A1A1A; /* 核心粗描边 */
   border-radius: 16px;
   padding: 24px 28px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: all 0.2s ease;
+  /* 3D 卡通投影 + 内部高光 */
+  box-shadow: 0 8px 0 #1A1A1A, inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  color: #1A1A1A;
 }
 
 .card-body {
-  flex: 9;          /* 占据 90% 的空间 */
+  flex: 9;
   text-align: left;
-  min-width: 0;     /* 关键：允许内容缩小，防止挤开按钮 */
+  min-width: 0;
 }
 
 .download-btn {
-  flex: 1;          /* 占据 10% 的空间 */
+  flex: 1;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 8px;
-  padding: 10px 18px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 20px;
+  background: #9C8CF0; /* 梦幻紫 */
+  border: 3px solid #1A1A1A;
   border-radius: 12px;
-  color: #ffffff;
+  color: #1A1A1A;
   cursor: pointer;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
-  font-family: inherit;
-  font-weight: 500;
-  white-space: nowrap;
-  min-width: fit-content;
+  transition: all 0.1s ease;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #1A1A1A;
+  position: relative;
+  top: -2px;
 }
 
 .download-btn:hover {
-  background: linear-gradient(135deg, #00aeec 0%, #00f2fe 100%);
-  border-color: transparent;
-  color: #0f3460;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 174, 236, 0.4);
+  background: #B4A9F5;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #1A1A1A;
 }
 
-.download-btn svg {
-  width: 20px;
-  height: 20px;
-  fill: currentColor;
+.download-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1A1A1A;
 }
 
 .result-card:hover {
-  transform: translateY(-5px) scale(1.02);
-  
-  /* 2. 背景透明度对齐搜索框 */
-  background: rgba(255, 255, 255, 0.1);
-  
-  /* 3. 边框颜色对齐搜索框（使用半透明白） */
-  border-color: rgba(255, 255, 255, 0.3);
-  
-  /* 4. 阴影强度对齐搜索框 */
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-/* 卡片头部 */
-.card-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.card-index {
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #0f3460;
-  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  padding: 4px 10px;
-  border-radius: 8px;
-  letter-spacing: 1px;
-  flex-shrink: 0;
+  transform: translateY(-4px);
+  background: #E8E4DF;
+  box-shadow: 0 12px 0 #1A1A1A, inset 0 2px 0 rgba(255, 255, 255, 0.5);
 }
 
 .card-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin: 0;
-  color: #ffffff;
-  letter-spacing: -0.3px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  color: #1A1A1A;
+  letter-spacing: -0.5px;
 }
 
-/* 卡片正文 */
 .card-content {
-  font-size: 1.2rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.55);
-  margin: 0 0 16px 0;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4A4A4A;
+  margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -295,51 +268,65 @@ const downloadItem = (item) => {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 12px;
-  margin-top: 40px;
+  gap: 15px;
+  margin-top: 50px;
   padding: 20px 0;
-  animation: fadeIn 0.8s ease-out;
 }
 .page-numbers {
   display: flex;
   gap: 8px;
 }
-/* 按钮通用基础样式：玻璃拟态 */
+/* 按钮通用基础样式：卡通 3D 风格 */
 .page-btn, .page-num {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: white;
-  padding: 8px 8px;
-  border-radius: 8px;
+  background: #E0DCD5;
+  border: 3px solid #1A1A1A;
+  color: #1A1A1A;
+  padding: 10px 15px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: all 0.3s ease;
-  font-family: inherit;
-  font-size: 1.3rem;
+  transition: all 0.1s ease;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  box-shadow: 0 4px 0 #1A1A1A;
+  position: relative;
+  top: -2px;
 }
+
 .page-num {
-  padding: 8px 8px;
   min-width: 40px;
 }
+
 /* 悬停效果 */
 .page-btn:hover:not(:disabled), .page-num:hover:not(.dot) {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+  background: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #1A1A1A;
 }
-/* 激活状态：B 站蓝渐变 */
+
+/* 激活状态：梦幻紫 */
 .page-num.active {
-  background: linear-gradient(135deg, #00aeec 0%, #00f2fe 100%);
-  border: none;
-  color: #0f3460;
-  font-weight: 700;
-  box-shadow: 0 4px 15px rgba(0, 174, 236, 0.4);
+  background: #9C8CF0;
+  color: #1A1A1A;
+  box-shadow: 0 4px 0 #1A1A1A;
 }
+
+.page-num.active:hover {
+  background: #B4A9F5;
+  box-shadow: 0 5px 0 #1A1A1A;
+}
+
+/* 物理点击 */
+.page-btn:active:not(:disabled), .page-num:active:not(.dot) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1A1A1A;
+}
+
 /* 禁用状态 */
 .page-btn:disabled {
-  opacity: 0.3;
+  opacity: 0.5;
   cursor: not-allowed;
+  box-shadow: 0 2px 0 #1A1A1A;
+  top: 0;
 }
 /* 省略号样式 */
 .page-num.dot {

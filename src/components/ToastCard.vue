@@ -19,29 +19,27 @@ defineProps({
 <style scoped>
 .toast-card {
   position: fixed;
-  top: 40%; /* 出现在屏幕上方偏中位置 */
+  top: 40%;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10000;
   
-  /* 玻璃拟态风格 */
-  background: rgba(255, 69, 58, 0.1); /* 淡淡的警告红 */
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 69, 58, 0.4);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  /* image_0.png 卡通风格 */
+  background: #E0DCD5; 
+  border: 4px solid #1A1A1A;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2); 
   padding: 16px 32px;
-  border-radius: 12px;
-  min-width: 280px;
+  border-radius: 16px;
+  min-width: 300px;
 }
 
 .toast-content {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: white;
-  font-weight: 500;
-  letter-spacing: 1px;
+  color: #1A1A1A;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
 }
 
 .toast-icon {

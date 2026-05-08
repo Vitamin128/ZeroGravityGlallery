@@ -60,47 +60,33 @@ const handleResults = (data) => {
 
 // 粒子背景的高级配置
 const particlesOptions = {
-  background: {
-    color: { value: "transparent" } // 保持原来的 CSS 渐变底色
-  },
+  background: { color: { value: "transparent" } },
   fpsLimit: 120,
-  interactivity: {
-    events: {
-      onClick: { enable: true, mode: "push" }, // 点击时增加粒子
-      onHover: { enable: true, mode: "grab" },  // 悬停时产生连线抓取感
-    },
-    modes: {
-      grab: { distance: 140, links: { opacity: 0.5 } },
-      push: { quantity: 4 }
-    }
-  },
   particles: {
-    color: { value: "#4facfe" }, // 使用你标题的青蓝色
-    links: {
-      color: "#4facfe",
-      distance: 150,
-      enable: true,
-      opacity: 0.2,
-      width: 1
+    number: { value: 40, density: { enable: true, area: 800 } },
+    color: { value: ["#9C8CF0", "#FFFFFF"] }, // 梦幻紫与纯白
+    shape: { type: "circle" },
+    opacity: {
+      value: { min: 0.1, max: 0.4 }, // 半透明质感
+    },
+    size: {
+      value: { min: 4, max: 12 }, // 大小不一的泡泡
     },
     move: {
       enable: true,
-      speed: 1.2,
-      direction: "none",
-      random: false,
+      speed: 1,
+      direction: "top", // 向上漂浮
+      random: true,
       straight: false,
-      outModes: { default: "out" }
+      outModes: { default: "out" },
+    }
+  },
+  interactivity: {
+    events: {
+      onHover: { enable: true, mode: "repulse" }, // 躲避鼠标
     },
-    number: {
-      density: { enable: true, area: 800 },
-      value: 80
-    },
-    opacity: {
-      value: { min: 0.1, max: 0.5 }
-    },
-    shape: { type: "circle" },
-    size: {
-      value: { min: 1, max: 3 }
+    modes: {
+      repulse: { distance: 100, duration: 0.4 }
     }
   },
   detectRetina: true
@@ -108,13 +94,35 @@ const particlesOptions = {
 </script>
 <!-- 全局样式：背景放在 body 上，不能用 scoped（否则会影响 fixed 定位） -->
 <style>
+/* 引入 Minecraft 英文艺术字 */
+@import url('https://fonts.cdnfonts.com/css/minecraft-3');
+/* 引入 像素中文字体 */
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&display=swap');
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
-  font-family: 'Outfit', sans-serif;
-  color: white;
+  /* image_0.png 风格：深蓝灰色背景 */
+  background: #2D323E; 
+  /* 全局现代圆润字体：Quicksand */
+  font-family: 'Quicksand', sans-serif;
+  color: #1A1A1A; /* 默认文字颜色 */
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 引入现代字体 */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* 全局卡通描边规范 */
+.cartoon-outline {
+  border: 3px solid #1A1A1A; /* 核心粗描边 */
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4); /* 内部高光线 */
+}
+/* CozyUI+ 风格的呼吸动效 */
+@keyframes breathing-border {
+  0% { border-color: rgba(255, 255, 255, 0.2); }
+  50% { border-color: rgba(255, 255, 255, 0.5); }
+  100% { border-color: rgba(255, 255, 255, 0.2); }
 }
 </style>
 
@@ -154,11 +162,15 @@ body {
   padding: 20px;
 }
 .title {
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* 现代圆润标题 */
+  font-family: 'Quicksand', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 2.5rem;
+  color: #FFFFFF;
+  letter-spacing: -1px;
+  /* 卡通式文字轮廓 */
+  -webkit-text-stroke: 1px #1A1A1A;
+  filter: drop-shadow(4px 4px 0px #1A1A1A);
 }
 </style>
